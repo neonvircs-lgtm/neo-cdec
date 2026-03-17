@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NepisGokil - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* SCROLL BAR */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0e27;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ff6b35;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f72585;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid #ff6b35;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.2);
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff6b35;
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .navbar-brand:hover {
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+            background: rgba(255, 107, 53, 0.1);
+            box-shadow: 0 0 10px rgba(255, 107, 53, 0.3);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            margin-top: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -60%) scale(1.1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            animation: slideUp 1s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: #00d4ff;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .hero-description {
+            font-size: 16px;
+            color: #b0b0b0;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: 2px solid;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            color: white;
+            border-color: #ff6b35;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 25px rgba(255, 107, 53, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #00d4ff;
+            border-color: #00d4ff;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.6);
+            transform: translateY(-3px);
+        }
+
+        /* SECTION STYLES */
+        section {
+            padding: 100px 50px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        section:hover {
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 60px;
+            text-align: center;
+            color: #ff6b35;
+            text-shadow: 0 0 15px rgba(255, 107, 53, 0.3);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            border-radius: 2px;
+        }
+
+        /* ABOUT SECTION */
+        #about {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: #00d4ff;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            color: #b0b0b0;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .about-box {
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid #ff6b35;
+            padding: 30px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .about-box:hover {
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.4);
+            transform: translateY(-10px);
+        }
+
+        /* SKILLS SECTION */
+        #skills {
+            background: #0a0e27;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: rgba(26, 31, 58, 1);
+            border: 2px solid #333333;
+            padding: 30px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .skill-card:hover {
+            border-color: #ff6b35;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.4);
+            transform: translateY(-10px);
+        }
+
+        .skill-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 10px;
+        }
+
+        .skill-level {
+            font-size: 14px;
+            color: #808080;
+        }
+
+        /* PROJECTS SECTION */
+        #projects {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: rgba(26, 31, 58, 1);
+            border: 2px solid #333333;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            border-color: #ff6b35;
+            box-shadow: 0 0 40px rgba(255, 107, 53, 0.5);
+            transform: translateY(-15px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .project-content {
+            padding: 30px;
+        }
+
+        .project-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            font-size: 14px;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            color: #00d4ff;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            background: #00d4ff;
+            color: #0a0e27;
+        }
+
+        /* CONTACT SECTION */
+        #contact {
+            background: #0a0e27;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .contact-item {
+            padding: 30px;
+            background: rgba(26, 31, 58, 1);
+            border: 2px solid #333333;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+            transform: translateY(-10px);
+        }
+
+        .contact-icon {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .contact-label {
+            font-size: 14px;
+            color: #808080;
+            margin-bottom: 10px;
+        }
+
+        .contact-value {
+            font-size: 18px;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .contact-form {
+            margin-top: 60px;
+            background: rgba(26, 31, 58, 1);
+            padding: 40px;
+            border: 2px solid #ff6b35;
+            border-radius: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff6b35;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #0a0e27;
+            border: 2px solid #333333;
+            color: #e0e0e0;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f72585 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-submit:hover {
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.6);
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000000;
+            text-align: center;
+            padding: 30px 50px;
+            border-top: 2px solid #ff6b35;
+            color: #808080;
+        }
+
+        footer a {
+            color: #ff6b35;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        footer a:hover {
+            color: #00d4ff;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        /* SOCIAL LINKS */
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(26, 31, 58, 1);
+            border: 2px solid #ff6b35;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* SCROLL ANIMATION */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MODAL STYLES */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: #1a1f37;
+            margin: 5% auto;
+            padding: 40px;
+            border: 2px solid #ff6b35;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            animation: slideDown 0.3s;
+            box-shadow: 0 0 50px rgba(255, 107, 53, 0.5);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff6b35;
+            padding-bottom: 15px;
+        }
+
+        .modal-title {
+            font-size: 32px;
+            color: #ff6b35;
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        .close-btn {
+            color: #00d4ff;
+            font-size: 36px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: none;
+            border: none;
+        }
+
+        .close-btn:hover {
+            color: #ff6b35;
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        .modal-body {
+            color: #b0b0b0;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .skill-card {
+            background: rgba(26, 31, 58, 1);
+            border: 2px solid #333333;
+            padding: 30px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .skill-card:hover {
+            border-color: #ff6b35;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.4);
+            transform: translateY(-10px);
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        .skill-card.active {
+            border-color: #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 30px;
+            }
+
+            .navbar {
+                padding: 20px 30px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .hero-title {
+                font-size: 48px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-brand" onclick="scrollToHero()">⚡ NepisGokil</div>
+        <ul class="nav-links">
+            <li><a onclick="scrollToSection('about')">Tentang</a></li>
+            <li><a onclick="scrollToSection('skills')">Skills</a></li>
+            <li><a onclick="scrollToSection('projects')">Proyek</a></li>
+            <li><a onclick="scrollToSection('contact')">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" onclick="handleSectionClick(this)">
+        <div class="hero-content">
+            <h1 class="hero-title">NepisGokil</h1>
+            <p class="hero-subtitle">Creative Developer & Designer</p>
+            <p class="hero-description">
+                Saya adalah seorang developer yang passionate dalam membuat pengalaman digital yang luar biasa.
+                Dengan keahlian dalam web development dan design, saya siap mengubah ide Anda menjadi kenyataan.
+            </p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('projects')">Lihat Proyek</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('contact')">Hubungi Saya</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" onclick="handleSectionClick(this)">
+        <h2 class="section-title">Tentang Saya</h2>
+        <div class="about-content fade-in">
+            <div>
+                <h3>Siapa Saya?</h3>
+                <p>
+                    Saya adalah NepisGokil, seorang developer full-stack yang berdedikasi untuk menciptakan solusi 
+                    digital yang inovatif dan user-friendly.
+                </p>
+                <p>
+                    Dengan pengalaman bertahun-tahun dalam industri teknologi, saya telah membantu ratusan klien 
+                    mewujudkan visi mereka melalui code yang clean dan design yang stunning.
+                </p>
+            </div>
+            <div class="about-box">
+                <h3>Pengalaman</h3>
+                <p>💻 5+ Tahun di Web Development</p>
+                <p>🎨 3+ Tahun di UI/UX Design</p>
+                <p>🚀 50+ Proyek Selesai</p>
+                <p>⭐ 100+ Client Puas</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" onclick="handleSectionClick(this)">
+        <h2 class="section-title">Programming Languages</h2>
+        <div class="skills-grid fade-in">
+            <div class="skill-card" onclick="showLanguageDetail('python', event)">
+                <div class="skill-icon">🐍</div>
+                <div class="skill-name">Python</div>
+                <div class="skill-level">Click untuk detail</div>
+            </div>
+            <div class="skill-card" onclick="showLanguageDetail('javascript', event)">
+                <div class="skill-icon">⚡</div>
+                <div class="skill-name">JavaScript</div>
+                <div class="skill-level">Click untuk detail</div>
+            </div>
+            <div class="skill-card" onclick="showLanguageDetail('java', event)">
+                <div class="skill-icon">☕</div>
+                <div class="skill-name">Java</div>
+                <div class="skill-level">Click untuk detail</div>
+            </div>
+            <div class="skill-card" onclick="showLanguageDetail('php', event)">
+                <div class="skill-icon">🐘</div>
+                <div class="skill-name">PHP</div>
+                <div class="skill-level">Click untuk detail</div>
+            </div>
+            <div class="skill-card" onclick="showLanguageDetail('cpp', event)">
+                <div class="skill-icon">⚙️</div>
+                <div class="skill-name">C++</div>
+                <div class="skill-level">Click untuk detail</div>
+            </div>
+            <div class="skill-card" onclick="showLanguageDetail('csharp', event)">
+                <div class="skill-icon">🎮</div>
+                <div class="skill-name">C#</div>
+                <div class="skill-level">Click untuk detail</div>
+            </div>
+            <div class="skill-card" onclick="showLanguageDetail('kotlin', event)">
+                <div class="skill-icon">📱</div>
+                <div class="skill-name">Kotlin</div>
+                <div class="skill-level">Click untuk detail</div>
+            </div>
+            <div class="skill-card" onclick="showLanguageDetail('swift', event)">
+                <div class="skill-icon">🍎</div>
+                <div class="skill-name">Swift</div>
+                <div class="skill-level">Click untuk detail</div>
+            </div>
+            <div class="skill-card" onclick="showLanguageDetail('go', event)">
+                <div class="skill-icon">🐹</div>
+                <div class="skill-name">Go (Golang)</div>
+                <div class="skill-level">Click untuk detail</div>
+            </div>
+            <div class="skill-card" onclick="showLanguageDetail('sql', event)">
+                <div class="skill-icon">🗄️</div>
+                <div class="skill-name">SQL</div>
+                <div class="skill-level">Click untuk detail</div>
+            </div>
+            <div class="skill-card" onclick="showLanguageDetail('c', event)">
+                <div class="skill-icon">📟</div>
+                <div class="skill-name">C</div>
+                <div class="skill-level">Click untuk detail</div>
+            </div>
+            <div class="skill-card" onclick="showLanguageDetail('htmlcss', event)">
+                <div class="skill-icon">🌐</div>
+                <div class="skill-name">HTML/CSS</div>
+                <div class="skill-level">Click untuk detail</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" onclick="handleSectionClick(this)">
+        <h2 class="section-title">Proyek Terbaru</h2>
+        <div class="projects-grid fade-in">
+            <div class="project-card">
+                <div class="project-image">💻</div>
+                <div class="project-content">
+                    <div class="project-title">E-Commerce Platform</div>
+                    <div class="project-description">
+                        Platform e-commerce modern dengan fitur pembayaran real-time dan analytics dashboard.
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">React</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">📱</div>
+                <div class="project-content">
+                    <div class="project-title">Mobile App</div>
+                    <div class="project-description">
+                        Aplikasi mobile untuk manajemen tugas dengan fitur collaboration dan real-time sync.
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">React Native</span>
+                        <span class="tag">Firebase</span>
+                        <span class="tag">UI Design</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">🎨</div>
+                <div class="project-content">
+                    <div class="project-title">Design System</div>
+                    <div class="project-description">
+                        Comprehensive design system dengan component library dan documentation lengkap.
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Figma</span>
+                        <span class="tag">Design</span>
+                        <span class="tag">Documentation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" onclick="handleSectionClick(this)">
+        <div class="contact-content">
+            <h2 class="section-title">Hubungi Saya</h2>
+            
+            <div class="contact-info fade-in">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-label">Email</div>
+                    <div class="contact-value"><a href="mailto:neonvircs@email.com">neonvircs@email.com</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <div class="contact-label">Whatsapp</div>
+                    <div class="contact-value"><a href="https://wa.me/6282326798390" target="_blank">+62 823 2679 8390</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-label">Lokasi</div>
+                    <div class="contact-value">Indonesia</div>
+                </div>
+            </div>
+
+            <form class="contact-form fade-in" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Nama</label>
+                    <input type="text" id="name" name="name" required placeholder="Nama Anda">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Email Anda">
+                </div>
+                <div class="form-group">
+                    <label for="message">Pesan</label>
+                    <textarea id="message" name="message" required placeholder="Tulis pesan Anda di sini..."></textarea>
+                </div>
+                <button type="submit" class="form-submit">Kirim Pesan</button>
+            </form>
+
+            <div style="margin-top: 60px;">
+                <p style="margin-bottom: 20px; color: #808080;">Ikuti saya di social media</p>
+                <div class="social-links">
+                    <a class="social-link" href="https://github.com" target="_blank">🐙</a>
+                    <a class="social-link" href="https://twitter.com" target="_blank">𝕏</a>
+                    <a class="social-link" href="https://linkedin.com" target="_blank">💼</a>
+                    <a class="social-link" href="https://instagram.com" target="_blank">📷</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 NepisGokil. All rights reserved. | Made with ❤️ by <a href="#">NepisGokil</a></p>
+    </footer>
+
+    <!-- LANGUAGE MODAL -->
+    <div id="languageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="languageTitle"></div>
+                <button class="close-btn" onclick="closeLanguageModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="languageDescription"></div>
+        </div>
+    </div>
+
+    <script>
+        // Language Data
+        const languageData = {
+            python: {
+                title: '🐍 Python',
+                description: 'Python adalah bahasa pemrograman yang luar biasa versatile dan mudah dipelajari. <strong>Unggul untuk AI, Data Science, dan backend</strong>. Dengan library seperti NumPy, Pandas, dan TensorFlow, Python menjadi pilihan utama untuk machine learning dan analisis data. Syntax-nya yang sederhana membuat Python ideal untuk pemula sekaligus powerful untuk profesional.'
+            },
+            javascript: {
+                title: '⚡ JavaScript',
+                description: '<strong>Paling populer untuk website dinamis, frontend, dan backend (Node.js)</strong>. JavaScript adalah bahasa pemrograman yang menggerakkan web modern. Dengan framework seperti React, Vue, dan Angular, JavaScript memungkinkan Anda membangun aplikasi web interaktif. Di backend, Node.js membuat JavaScript capable untuk full-stack development.'
+            },
+            java: {
+                title: '☕ Java',
+                description: '<strong>Banyak digunakan untuk sistem enterprise dan aplikasi Android</strong>. Java adalah bahasa yang robust dan aman dengan konsep Object-Oriented Programming yang kuat. Platform Java Virtual Machine (JVM) membuat code Anda dapat berjalan di berbagai sistem operasi. Spring Framework membuat development backend menjadi lebih efisien.'
+            },
+            php: {
+                title: '🐘 PHP',
+                description: '<strong>Paling umum digunakan untuk pengembangan website dinamis (server-side)</strong>. PHP adalah bahasa server-side scripting yang mudah diintegrasikan dengan HTML. Platform seperti WordPress, Laravel, dan Symfony dibangun dengan PHP. Meskipun sering dikritik, PHP tetap menjadi pilihan utama untuk web development karena kesederhanaannya.'
+            },
+            cpp: {
+                title: '⚙️ C++',
+                description: '<strong>Digunakan untuk aplikasi berkinerja tinggi, game, dan sistem</strong>. C++ memberikan kontrol tingkat rendah sambil mempertahankan abstraksi tingkat tinggi. Engine game seperti Unreal Engine menggunakan C++. Untuk aplikasi yang memerlukan performance maksimal, C++ adalah pilihan yang tepat.'
+            },
+            csharp: {
+                title: '🎮 C#',
+                description: '<strong>Sering digunakan untuk aplikasi desktop dan game engine</strong>. C# adalah bahasa modern yang dikembangkan oleh Microsoft dengan syntax yang mirip dengan Java. Game engine Unity menggunakan C# sebagai bahasa scripting utama. Untuk aplikasi Windows dan game development, C# adalah pilihan yang sangat baik.'
+            },
+            kotlin: {
+                title: '📱 Kotlin',
+                description: '<strong>Bahasa resmi untuk pengembangan Android</strong>. Kotlin adalah bahasa modern yang berjalan di atas JVM dan fully interoperable dengan Java. Google telah menetapkan Kotlin sebagai bahasa preferred untuk Android development. Syntax Kotlin lebih concise dan aman dibanding Java.'
+            },
+            swift: {
+                title: '🍎 Swift',
+                description: '<strong>Bahasa utama untuk pengembangan aplikasi iOS/macOS</strong>. Swift adalah bahasa pemrograman modern yang dikembangkan oleh Apple untuk pengganti Objective-C. Dengan fitur seperti type safety dan modern syntax, Swift membuat iOS development menjadi lebih menarik dan produktif.'
+            },
+            go: {
+                title: '🐹 Go (Golang)',
+                description: '<strong>Digunakan untuk backend sistem awan (cloud) dan microservices</strong>. Go adalah bahasa yang dikembangkan oleh Google dengan fokus pada kesederhanaan dan efisiensi. Goroutines membuat concurrent programming menjadi mudah. Go sangat populer untuk Docker, Kubernetes, dan aplikasi cloud-native.'
+            },
+            sql: {
+                title: '🗄️ SQL',
+                description: '<strong>Standar bahasa untuk mengelola database</strong>. SQL (Structured Query Language) adalah bahasa universal untuk interaksi dengan database relasional. Dengan SQL Anda bisa melakukan query, insert, update, dan delete data. Setiap developer harus menguasai SQL untuk bekerja dengan database.'
+            },
+            c: {
+                title: '📄 C',
+                description: '<strong>Bahasa dasar tertua untuk sistem tingkat rendah</strong>. C adalah bahasa imperatif yang dikembangkan pada tahun 1972 dan masih sangat relevan. Banyak sistem operasi seperti Linux ditulis dengan C. C memberikan kontrol penuh terhadap memory dan resources, ideal untuk embedded systems dan performance-critical applications.'
+            },
+            htmlcss: {
+                title: '🌐 HTML/CSS',
+                description: 'HTML adalah markup language yang membentuk struktur web pages, sementara CSS adalah styling language yang membuat websites terlihat indah. Keduanya adalah fondasi dari web development. HTML5 dan CSS3 membawa banyak fitur baru. Setiap web developer harus menguasai HTML dan CSS dengan sempurna.'
+            }
+        };
+
+        // Show language detail modal
+        function showLanguageDetail(languageId, event) {
+            event.stopPropagation();
+            const modal = document.getElementById('languageModal');
+            const language = languageData[languageId];
+            
+            if (language) {
+                document.getElementById('languageTitle').textContent = language.title;
+                document.getElementById('languageDescription').innerHTML = language.description;
+                modal.style.display = 'block';
+            }
+        }
+
+        // Close language modal
+        function closeLanguageModal() {
+            document.getElementById('languageModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('languageModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Scroll to hero
+        function scrollToHero() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Handle section click animation
+        function handleSectionClick(element) {
+            element.style.animation = 'none';
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 10);
+        }
+
+        // Handle form submit
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // Simple feedback
+            alert(`Terima kasih ${name}! Pesan Anda telah kami terima. Kami akan segera menghubungi Anda di ${email}`);
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Add smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
